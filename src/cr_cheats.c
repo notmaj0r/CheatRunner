@@ -1180,6 +1180,12 @@ apply_cheat_json_impl(const char *title_id, int mod_index, int turn_on, char *er
             if (_crc != 0) {
               cr_log("warn", "cheats.conflict",
                      "auto_disable mod=%d failed rc=%d err=%s", cm, _crc, _cerr);
+            } else if (cooldown_ms > 0) {
+              /* The disable just set g_last_apply_at_ms = now, so the cooldown check below used to reject
+               * the requested cheat and both ended up OFF. Wait out the cooldown instead of rejecting. */
+              cr_log("info", "cheats.conflict", "auto_disable ok; waiting %d ms, then applying mod=%d",
+                     cooldown_ms, mod_index);
+              usleep((useconds_t)cooldown_ms * 1000u + 50000u);
             }
           }
         }
@@ -1207,6 +1213,13 @@ apply_cheat_json_impl(const char *title_id, int mod_index, int turn_on, char *er
         if (mc_rc != 0) {
           cr_log("warn", "cheats", "mastercode_auto_enable failed mc_idx=%d rc=%d err=%s",
                  mc_idx, mc_rc, mc_err);
+        } else if (cooldown_ms > 0) {
+          /* The fresh mastercode apply sets g_last_apply_at_ms = now, and the cooldown check below used to
+           * reject the cheat that was actually requested (e.g. a vehicle spawn was silently dropped).
+           * Respect the cooldown by waiting here instead of rejecting the request. */
+          cr_log("info", "cheats", "mastercode_auto_enable ok; waiting %d ms, then applying mod=%d",
+                 cooldown_ms, mod_index);
+          usleep((useconds_t)cooldown_ms * 1000u + 50000u);
         }
       }
     }
