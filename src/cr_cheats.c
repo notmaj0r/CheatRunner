@@ -12,7 +12,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <ps5/kernel.h>
+#include "cr_klock.h"   /* <ps5/kernel.h> behind one lock */
 
 #include "ps5sdk_compat.h"
 #include "priv_bootstrap.h"
@@ -1180,6 +1180,12 @@ apply_cheat_json_impl(const char *title_id, int mod_index, int turn_on, char *er
             if (_crc != 0) {
               cr_log("warn", "cheats.conflict",
                      "auto_disable mod=%d failed rc=%d err=%s", cm, _crc, _cerr);
+            } else if (cooldown_ms > 0) {
+              /* The disable just set g_last_apply_at_ms = now, so the cooldown check below used to reject
+               * the requested cheat and both ended up OFF. Wait out the cooldown instead of rejecting. */
+              cr_log("info", "cheats.conflict", "auto_disable ok; waiting %d ms, then applying mod=%d",
+                     cooldown_ms, mod_index);
+              usleep((useconds_t)cooldown_ms * 1000u + 50000u);
             }
           }
         }
@@ -1207,6 +1213,13 @@ apply_cheat_json_impl(const char *title_id, int mod_index, int turn_on, char *er
         if (mc_rc != 0) {
           cr_log("warn", "cheats", "mastercode_auto_enable failed mc_idx=%d rc=%d err=%s",
                  mc_idx, mc_rc, mc_err);
+        } else if (cooldown_ms > 0) {
+          /* The fresh mastercode apply sets g_last_apply_at_ms = now, and the cooldown check below used to
+           * reject the cheat that was actually requested (e.g. a vehicle spawn was silently dropped).
+           * Respect the cooldown by waiting here instead of rejecting the request. */
+          cr_log("info", "cheats", "mastercode_auto_enable ok; waiting %d ms, then applying mod=%d",
+                 cooldown_ms, mod_index);
+          usleep((useconds_t)cooldown_ms * 1000u + 50000u);
         }
       }
     }
@@ -1526,6 +1539,14 @@ apply_cheat_json_impl(const char *title_id, int mod_index, int turn_on, char *er
 
     for (int pass = 0; pass < 2 && rc == 0; pass++) {
       if (!hook_codecave && pass == 1) break;
+      /* On disable, wait between restoring the hook and zeroing the cave. A game thread that was already
+       * inside the cave (e.g. in a game function called from the cave) would otherwise return into a cave
+       * full of zeros and crash the game with CheatRunner attached. Writes go through mdbg while the game
+       * keeps running, so the thread leaves the cave in this window. */
+      if (pass == 1 && hook_codecave && !effective_on) {
+        cr_log("info", "cheats.apply", "mod=%d hook restored; waiting 1500 ms before clearing the cave", mod_index);
+        usleep(1500u * 1000u);
+      }
       /* want_cave: for enable pass0=caves, pass1=hooks; for disable pass0=hooks, pass1=caves */
       int want_cave = effective_on ? (pass == 0) : (pass == 1);
       for (int i = 0; i < pre_n && rc == 0; i++) {
