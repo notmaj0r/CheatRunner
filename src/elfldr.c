@@ -32,7 +32,7 @@ process; elfldr_prepare_exec's entry-point handoff is CheatRunner-specific. */
 #include <sys/socket.h>
 #include <sys/wait.h>
 
-#include <ps5/kernel.h>
+#include "cr_klock.h"   /* <ps5/kernel.h> behind one lock */
 
 #include "elfldr.h"
 #include "cr_elfldr_log.h"
