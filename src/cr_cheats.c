@@ -1539,6 +1539,14 @@ apply_cheat_json_impl(const char *title_id, int mod_index, int turn_on, char *er
 
     for (int pass = 0; pass < 2 && rc == 0; pass++) {
       if (!hook_codecave && pass == 1) break;
+      /* On disable, wait between restoring the hook and zeroing the cave. A game thread that was already
+       * inside the cave (e.g. in a game function called from the cave) would otherwise return into a cave
+       * full of zeros and crash the game with CheatRunner attached. Writes go through mdbg while the game
+       * keeps running, so the thread leaves the cave in this window. */
+      if (pass == 1 && hook_codecave && !effective_on) {
+        cr_log("info", "cheats.apply", "mod=%d hook restored; waiting 1500 ms before clearing the cave", mod_index);
+        usleep(1500u * 1000u);
+      }
       /* want_cave: for enable pass0=caves, pass1=hooks; for disable pass0=hooks, pass1=caves */
       int want_cave = effective_on ? (pass == 0) : (pass == 1);
       for (int i = 0; i < pre_n && rc == 0; i++) {
