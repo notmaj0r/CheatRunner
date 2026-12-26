@@ -1,4 +1,6 @@
 #include <stdint.h>
+#include <string.h>
+#include <unistd.h>
 #include <sys/types.h>
 
 #include <ps5/kernel.h>
@@ -106,6 +108,52 @@ mdbg_phys_write(unsigned long cr3, const void *src, unsigned long remote_va, uns
 }
 
 
+static int
+mdbg_phys_selftest(void) {
+  static int result = 0;
+  static volatile unsigned char probe[16] __attribute__((aligned(16)));
+  unsigned char want[sizeof(probe)], got[sizeof(probe)];
+  const char *why = NULL;
+
+  if (result) return result;
+
+  for (size_t i = 0; i < sizeof(probe); i++) {
+    want[i] = (unsigned char)(0xA5u ^ (i * 29u) ^ ((unsigned)getpid() >> (i & 7)));
+    probe[i] = want[i];
+  }
+  memset(got, 0, sizeof(got));
+
+  unsigned long cr3 = mdbg_get_proc_cr3(getpid());
+  unsigned long phys = (unsigned long)-1;
+  if (!cr3) {
+    why = "no_cr3";
+  } else if ((cr3 & PG_FRAME) == 0 || g_dmap_base != KERNEL_ADDRESS_DMAP_BASE) {
+    why = "dmap_mismatch";
+  } else if ((phys = mdbg_virt2phys(cr3, (unsigned long)probe, NULL)) == (unsigned long)-1) {
+    why = "not_mapped";
+  } else if (kernel_copyout((intptr_t)(g_dmap_base + phys), got, sizeof(got))) {
+    why = "read_failed";
+  } else if (memcmp(got, want, sizeof(want)) != 0) {
+    why = "data_mismatch";
+  }
+
+  result = why ? -1 : 1;
+  cr_log(why ? "error" : "info", "mdbg", "phys_selftest %s fw=0x%x pmap_off=0x%lx%s", why ? why : "ok",
+         mdbg_fw_version(), vmspace_pmap_offset(), why ? " — memory writes disabled" : "");
+  return result;
+}
+
+
+int
+mdbg_io_selftest(void) {
+  if (mdbg_fw_version() <= 0x820) return 0;
+  pt_ucred_lock();
+  int rc = mdbg_phys_selftest();
+  pt_ucred_unlock();
+  return rc < 0 ? -1 : 0;
+}
+
+
 int
 mdbg_io_copyin(pid_t pid, const void *buf, intptr_t addr, size_t len) {
   pt_ucred_lock();
@@ -114,6 +162,11 @@ mdbg_io_copyin(pid_t pid, const void *buf, intptr_t addr, size_t len) {
     int rc = mdbg_copyin(pid, buf, addr, len);
     pt_ucred_unlock();
     return rc;
+  }
+
+  if (mdbg_phys_selftest() < 0) {
+    pt_ucred_unlock();
+    return -1;
   }
 
   unsigned long cr3 = mdbg_get_proc_cr3(pid);
