@@ -1,0 +1,68 @@
+name: Bug report
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: input
+    id: firmware
+    attributes:
+      label: PS5 firmware version
+      placeholder: "14.42"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CheatRunner version
+      description: Shown next to the name in the menu.
+      placeholder: v0.18.2
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Where you opened the dashboard
+      placeholder: PS5 browser, Chrome on Windows, iPhone
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game title ID and version
+      description: Write "none" if no game is involved.
+      placeholder: PPSA00000 01.000
+    validations:
+      required: true
+  - type: textarea
+    id: cheat
+    attributes:
+      label: Cheat or patch used
+      description: File name and the entry you turned on.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Press ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Use the Copy Logs button, or take the log file from /data/cheatrunner/. Remove personal data first.
+      render: text
+    validations:
+      required: true

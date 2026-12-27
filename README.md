@@ -348,6 +348,7 @@ Use CheatRunner at your own risk.
 
 ## 🛠️ Building
 
+
 CheatRunner is built with the **PS5 Payload SDK** and a plain `Makefile`. On Windows, build inside WSL.
 
 You need the SDK, `make` and `python3` (the dashboard, i18n, and payload blobs are generated at build time), plus a host C compiler (used to pre-compress the dashboard).
@@ -392,7 +393,6 @@ build-make/CheatRunner.elf
 ```text
 .
 ├── build-make/     Build output
-├── pkg-source/     PS5 home-screen tile sources
 ├── src/
 │   ├── web/        Dashboard (HTML, CSS, vanilla JS, locales)
 │   ├── payload/    Code injected into SceShellUI

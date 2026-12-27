@@ -9,7 +9,7 @@
 #   make SQLITE=0        # force-disable it
 #   PS5_PAYLOAD_SDK=/path/to/sdk make   # only used when /opt/ps5-payload-sdk is missing
 
-VERSION := 0.18.1
+VERSION := 0.18.2
 
 BUILD_DIR := build-make
 GENDIR    := $(BUILD_DIR)/gen

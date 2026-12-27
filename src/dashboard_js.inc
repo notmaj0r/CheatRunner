@@ -3010,7 +3010,7 @@
 "  }\n"
 "\n"
 "  /* --------------------------------------------------------------- support */\n"
-"  var SUPPORTERS = ['primo', 'lal3x', 'jawad', 'anonymous', 'Maffioh', 'X-F1REBALL-X', 'Br0ken4life', 'Nimrod', 'PCYGOR', 'Lucas Clinio Maraia', 'Vinas', 'Someone', 'Bruno Sanglard', 'AirKingBR', 'Marcus', 'Jeffs', 'cavalcanti27', 'I gave a tip!', 'johnfugate', 'Loxias', 'Shambhala222', 'Zahir Tarafder', 'Wender', 'Heymimd', 'Android_Loads', 'LOCATELLI', 'Tiago G DE LIRA', 'Giih77777', 'mvlira', 'PauloSantos', 'Waleed', 'Doubleq', 'gas17', 'PS5FOREVA'];\n"
+"  var SUPPORTERS = ['primo', 'lal3x', 'jawad', 'anonymous', 'Maffioh', 'X-F1REBALL-X', 'Br0ken4life', 'Nimrod', 'PCYGOR', 'Lucas Clinio Maraia', 'Vinas', 'Someone', 'Bruno Sanglard', 'AirKingBR', 'Marcus', 'Jeffs', 'cavalcanti27', 'I gave a tip!', 'johnfugate', 'Loxias', 'Shambhala222', 'Zahir Tarafder', 'Wender', 'Heymimd', 'Android_Loads', 'LOCATELLI', 'Tiago G DE LIRA', 'Giih77777', 'mvlira', 'PauloSantos', 'Waleed', 'Doubleq', 'gas17', 'PS5FOREVA', 'thiagodalsoto', 'Thiago_Dark', 'Jeffeerson REC', 'Brian Mecky', 'tabu', 'Thiago', 'jpemendonca', 'Ffcrocha97', 'er1ck', 'JOTINHA', 'pepe', 'MG', 'DM', 'LEO', 'Rapid', 'Naveedster', 'Luiz Paulo Szuz Henk', 'Mauricio', 'explosaodogame', 'marcusvrb', 'Bebeto do boteco', 'Paulo Barros', 'velho_oto', 'azdev', 'DionePorva', 'Severo_evil', 'Diller'];\n"
 "  var NEON = ['#00ff88', '#cc44ff', '#ff9900', '#ffe600', '#00aaff', '#ff4040'];\n"
 "  var CRYPTO = [\n"
 "    { label: 'BTC', addr: 'bc1ppfcad9ytyzmmzq3nfatfcag7q38rqcpsvxfqusq0uzv4gh82pa4syeknlk' },\n"

@@ -75,7 +75,7 @@ state_log_due(void) {
 #endif
 
 #ifndef CHEATRUNNER_VERSION
-#define CHEATRUNNER_VERSION "0.18.1"
+#define CHEATRUNNER_VERSION "0.18.2"
 #endif
 
 #define MAX_GAMES CR_APPDB_MAX_GAMES

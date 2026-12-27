@@ -31,7 +31,7 @@
 #include "cr_tile_pkg.h"
 #include "build_id.h"
 #ifndef CHEATRUNNER_VERSION
-#define CHEATRUNNER_VERSION "0.18.1"
+#define CHEATRUNNER_VERSION "0.18.2"
 #endif
 
 /* Async-signal-safe crash handler: writes a one-line entry to the crash log

@@ -1,5 +1,11 @@
 # CheatRunner — Changelog
 
+## v0.18.2
+
+- **Added: PS5 firmware 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42 support.**
+- **Added: new names on the Support screen.** Thank you all!
+- **Changed: rebuilt with the latest SDK.**
+
 ## v0.18.1
 
 - **Added: XML patches can target a loaded module through `AppElf`;** with `ImageBase`, addresses are resolved relative to that module, and an unloaded module reports `module_not_loaded`.
