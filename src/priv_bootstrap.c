@@ -4,7 +4,7 @@
 #include <sys/mman.h>
 #include <sys/types.h>
 
-#include <ps5/kernel.h>
+#include "cr_klock.h"
 
 #include "priv_bootstrap.h"
 

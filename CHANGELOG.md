@@ -6,6 +6,9 @@
 - **Added: new names on the Support screen.** Thank you all!
 - **Changed: rebuilt with the latest SDK.**
 
+### Fixed
+- **Cheats:** CheatRunner no longer freezes, blocks a game from closing or crashes the console when several of its tasks access the kernel at once. by @GokuTD
+
 ## v0.18.1
 
 - **Added: XML patches can target a loaded module through `AppElf`;** with `ImageBase`, addresses are resolved relative to that module, and an unloaded module reports `module_not_loaded`.

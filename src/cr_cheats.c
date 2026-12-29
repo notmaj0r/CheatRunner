@@ -12,7 +12,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <ps5/kernel.h>
+#include "cr_klock.h"
 
 #include "ps5sdk_compat.h"
 #include "priv_bootstrap.h"

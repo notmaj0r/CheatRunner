@@ -14,7 +14,7 @@
 #include <sys/event.h>
 #include <sys/time.h>
 
-#include <ps5/kernel.h>
+#include "cr_klock.h"
 
 #include "cr_hotkey_hook.h"
 #include "cr_browser.h"

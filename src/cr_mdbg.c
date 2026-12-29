@@ -1,8 +1,8 @@
 #include <stdint.h>
 #include <sys/types.h>
 
-#include <ps5/kernel.h>
 #include <ps5/mdbg.h>
+#include "cr_klock.h"
 
 #include "cr_log.h"
 #include "cr_mdbg.h"

@@ -27,7 +27,7 @@ along with this program; see the file COPYING. If not, see
 #include <sys/wait.h>
 #include <sys/mman.h>
 
-#include <ps5/kernel.h>
+#include "cr_klock.h"
 
 #include "cr_log.h"
 #include "pt.h"
