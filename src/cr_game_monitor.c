@@ -9,7 +9,7 @@
 #include <time.h>
 #include <unistd.h>
 
-#include "cr_klock.h"   /* <ps5/kernel.h> behind one lock */
+#include "cr_klock.h"
 
 #include "cr_cheat_profiles.h"
 #include "cr_cheats.h"

@@ -9,7 +9,7 @@
 #include <sys/mman.h>
 #include <sys/types.h>
 
-#include "cr_klock.h"   /* <ps5/kernel.h> behind one lock */
+#include "cr_klock.h"
 
 #include "cr_log.h"
 #include "cr_config.h"

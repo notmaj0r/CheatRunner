@@ -14,7 +14,7 @@
 #include <sys/types.h>
 #include <time.h>
 #include <unistd.h>
-#include "cr_klock.h"   /* <ps5/kernel.h> behind one lock */
+#include "cr_klock.h"
 
 #include "ps5sdk_compat.h"
 #include "jb.h"

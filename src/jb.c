@@ -2,7 +2,7 @@
 #include <string.h>
 #include <sys/types.h>
 
-#include "cr_klock.h"   /* <ps5/kernel.h> behind one lock */
+#include "cr_klock.h"
 
 #include "jb.h"
 

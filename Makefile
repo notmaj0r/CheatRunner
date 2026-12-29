@@ -87,7 +87,7 @@ LIBS     := -lkernel_sys -lSceSystemService -lSceUserService -lSceAppInstUtil \
   -lSceHttp -lSceSsl -lSceNet -lpthread
 
 # Host tests: pure logic (versions, hex, conflicts, patch XML) built with the host compiler, no console needed.
-TEST_SRC := tests/test_main.c tests/host_stubs.c src/cr_version.c src/cr_sha1.c src/cr_memory.c \
+TEST_SRC := tests/test_main.c tests/host_stubs.c src/cr_version.c src/cr_sha1.c src/cr_memory.c src/cr_klock.c \
   src/cr_conflict.c src/cr_patch_parser.c src/third_party/cJSON.c
 
 .PHONY: all clean probe test
