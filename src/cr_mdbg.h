@@ -11,4 +11,6 @@
 int mdbg_io_copyout(pid_t pid, intptr_t addr, void *buf, size_t len);
 int mdbg_io_copyin(pid_t pid, const void *buf, intptr_t addr, size_t len);
 
+int mdbg_io_selftest(void);
+
 #endif

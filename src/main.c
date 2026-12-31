@@ -11,6 +11,7 @@
 #include <sys/time.h>
 #include <sys/syscall.h>
 #include <unistd.h>
+#include "cr_mdbg.h"
 #include "jb.h"
 #include "priv_bootstrap.h"
 #include "ps5sdk_compat.h"
@@ -159,6 +160,7 @@ main(void) {
         cr_log("warn", "priv", "  %s", ps->warnings[i]);
       }
     }
+    if (ps->kernel_rw_ok) (void)mdbg_io_selftest();
   }
 #endif
 
